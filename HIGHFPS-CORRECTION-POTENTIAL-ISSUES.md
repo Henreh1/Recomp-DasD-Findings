@@ -57,3 +57,5 @@ I may just be going full crazy but eh it has been pretty fun finding this stuff 
 ![alt text](pics/Frame-8-33-ms-breakdown.jpeg)
 
 I also traced one of the callers and confirmed that it only forwards positive returned rates to the montage playback-rate setter.
+
+[GOTO Part 2](CONTINUATION-OF-HIGH-FPS-CORRECTIONISSUES.md)

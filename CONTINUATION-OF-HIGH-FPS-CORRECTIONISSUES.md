@@ -78,3 +78,5 @@ return IsLongNote ? 1.0f : -1.0f;
 There are additional branches for latency compensation, long notes and playback distribution curves.
 
 The threshold remains fixed regardless of FPS.
+
+[GOTO Part 3](CONTINUATION-OF-THE-CONTINUATION-FPSCORRECTION.md)
