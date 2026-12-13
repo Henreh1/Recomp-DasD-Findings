@@ -131,3 +131,51 @@ The game has a separate calculation for an attack indicator. Both the animation 
 This means two identical warning lines in one frame could correspond to a single animation playback-rate request.
 
 The original logs don't include enough identifying information to confirm that this accounts for every duplicate.
+
+
+## A semi new discovery about beatwarp.
+
+I've reconstructed the path that decides which musical beat an attack should synchronise with, and connected it to the previous animation playback model.
+
+I also examined both variants of the sprinting slide kick. Each contains five Beatwarp sections, all configured to search forwards for the first available beat or half-beat.
+
+Running those settings through the reconstructed logic produced this result at 130 BPM.
+
+| | Attempt A | Attempt B |
+|---|---:|---:|
+| Difference in starting time | 0 ms | +1 ms |
+| First musical target | 1.461538 s | 1.692308 s |
+| Time until first target | 278.96 ms | 508.73 ms |
+| Requested animation speed | **1.167×** | **0.414×** |
+
+Woah lets go md table maker no more ramming jpegs in.
+
+A difference of just one millisecond across a particular timing boundary caused all five musical targets to move approximately 231 ms later.
+
+The first animation section went from playing slightly faster than normal to playing at less than half speed.
+
+That gives us a plausible explanation for why an attack might occasionally feel unusually sluggish despite being performed under apparently identical circumstances.
+
+### Now what does this mean for this schizo posting?
+
+I ran another 28,000 comparisons to investigate how sensitive target selection is to frame-length delays. I am fine seriously.
+
+| Simulated delay | Percentage of starting positions that changed targets |
+|---|---:|
+| Fixed 1 ms | 0.45% |
+| 60 FPS | 7.25% |
+| 120 FPS | 3.65% |
+| 144 FPS | 3.05% |
+| 165 FPS | 2.65% |
+| 240 FPS | 1.80% |
+| 360 FPS | 1.20% |
+
+Each FPS example introduces exactly one frame of delay before selecting the target.
+
+Now what next? Well here is what I am thinking
+
+| Mechanism | Potential consequence |
+|---|---|
+| Gameplay clock advancement | Higher FPS can make large, irregular audio updates more susceptible to the clock's advancement limit. |
+| Musical target selection | A small timing difference can move an entire attack sequence onto later beats. |
+| Animation playback calculation | Very low positive animation speeds can reach the animation system, while approaching the 8.33 ms cutoff can change how a section finishes. |
