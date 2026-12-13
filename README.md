@@ -1,6 +1,6 @@
 # Findings from rebuilding DaD source files.
 
-## Fps may cause desynch 
+## Fps may cause desync
 
 I will add new "parts" each time a new section of the files has been rebuilt.
 
